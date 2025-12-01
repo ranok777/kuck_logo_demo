@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Logo Preview</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <style>
+        body {
+            background-color: #000000;
+            margin: 0;
+            padding: 0;
+            height: 100vh; /* Полная высота экрана */
+            overflow: hidden; /* Убираем полосы прокрутки */
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+        }
+
+        /* Блок для текста - ровно 5% высоты */
+        .header {
+            height: 5vh; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000000;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5vh; /* Размер шрифта зависит от высоты экрана, чтобы влез в 5% */
+            margin: 0;
+            font-weight: normal;
+            line-height: 1; /* Чтобы текст стоял плотно */
+        }
+
+        /* Блок для модели - ровно 95% высоты */
+        model-viewer {
+            width: 100%;
+            height: 95vh;
+            background-color: #000000;
+            --poster-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>This is how your logo looks</h1>
+    </div>
+
+    <model-viewer 
+        src="logo.glb" 
+        camera-orbit="0deg 90deg 75%" 
+        field-of-view="30deg"
+        interaction-prompt="none" 
+        disable-zoom 
+        shadow-intensity="1"
+        exposure="0.5"
+        alt="3D Logo">
+    </model-viewer>
+
+</body>
+</html>
